@@ -39,10 +39,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // Already have a live grant? Don't downgrade it.
+    // Already have a live grant with views remaining? Don't downgrade it.
     const { data: existing } = await supabaseAdmin
       .from("video_requests")
-      .select("id, status, expires_at, request_count")
+      .select("id, status, expires_at, request_count, view_count, max_views")
       .eq("user_id", user.id)
       .eq("video_id", videoId)
       .maybeSingle();
@@ -50,7 +50,8 @@ export async function POST(request: Request) {
     if (
       existing?.status === "granted" &&
       existing.expires_at &&
-      new Date(existing.expires_at).getTime() > Date.now()
+      new Date(existing.expires_at).getTime() > Date.now() &&
+      (existing.view_count ?? 0) < (existing.max_views ?? 15)
     ) {
       return NextResponse.json(
         { status: "granted", message: "You already have access." },

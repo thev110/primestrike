@@ -63,12 +63,17 @@
   --accent: #161616;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: #d4af37;
   --gold: #d4af37;
   --gold-foreground: #000000;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
+
+  /* Emil Kowalski / Apple Motion Physics */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {
@@ -87,8 +92,8 @@
   --accent: #161616;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: #d4af37;
   --gold: #d4af37;
   --gold-foreground: #000000;
@@ -96,14 +101,55 @@
 
 @layer base {
   * {
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.08);
   }
   html {
     background-color: #000000;
     color: #ffffff;
+    scroll-behavior: smooth;
   }
   body {
     background-color: #000000;
     color: #ffffff;
+    overflow-x: hidden;
   }
+}
+
+/* ── Apple & Emil Kowalski Micro-Interactions ── */
+.apple-glass {
+  background: rgba(18, 18, 20, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.apple-glass-card {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 200ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-glass-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 175, 55, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+.interactive-press {
+  transition: transform 140ms var(--ease-out);
+}
+
+.interactive-press:active {
+  transform: scale(0.97);
+}
+
+/* High-end Display Heading Typography */
+.display-title {
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }

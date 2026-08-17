@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/animated-section";
+import { PSEO_PAGES } from "@/lib/pseo-data";
 
 const processSteps = [
   { num: "01", title: "Foundation Class", description: "Learn the core concepts of stock markets, broker systems, and risk management tools." },
@@ -107,6 +108,57 @@ export default function ServicesPage() {
         </div>
       </section>
 
+
+      {/* ══════════════════════════════════════════════════
+          COURSE CATALOG & LOCATIONS
+          ══════════════════════════════════════════════════ */}
+      <section className="py-24 bg-neutral-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <AnimatedSection>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <p className="text-xs uppercase tracking-[0.3em] text-gold/50 mb-3 font-[family-name:var(--font-poppins)]">
+                Targeted Curriculums
+              </p>
+              <h2 className="text-3xl md:text-5xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight">
+                Explore All Courses & Batches
+              </h2>
+              <p className="mt-4 text-white/40 text-sm">
+                Bilingual training in Tamil and English with live chart review and 1-on-1 mentorship.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PSEO_PAGES.map((p, i) => (
+              <AnimatedSection key={p.slug} delay={(i % 6) * 0.05}>
+                <Link
+                  href={`/services/${p.slug}`}
+                  className="group block p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-gold/30 hover:bg-white/[0.04] transition-all h-full flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[10px] uppercase tracking-widest text-gold/60 bg-gold/10 px-2.5 py-0.5 rounded-full font-medium">
+                        {p.eventType}
+                      </span>
+                      <span className="text-[11px] text-white/30">{p.location}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-white group-hover:text-gold transition-colors font-[family-name:var(--font-poppins)] mb-2">
+                      {p.h1}
+                    </h3>
+                    <p className="text-xs text-white/40 line-clamp-2 leading-relaxed mb-4">
+                      {p.metaDescription}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-gold/60 group-hover:text-gold font-medium pt-2 border-t border-white/5">
+                    View Course Details
+                    <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════════════
           FINAL CTA

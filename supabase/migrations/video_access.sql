@@ -34,6 +34,7 @@ create table if not exists public.video_requests (
   request_count integer not null default 1,
   grant_count   integer not null default 0,
   view_count    integer not null default 0,
+  max_views     integer not null default 15,
   -- One live request per student per video (re-request after deny/expiry
   -- is handled in the API by updating the existing row).
   unique (user_id, video_id)
@@ -43,6 +44,7 @@ create table if not exists public.video_requests (
 alter table public.video_requests add column if not exists request_count integer not null default 1;
 alter table public.video_requests add column if not exists grant_count integer not null default 0;
 alter table public.video_requests add column if not exists view_count integer not null default 0;
+alter table public.video_requests add column if not exists max_views integer not null default 15;
 
 create index if not exists video_requests_user_idx   on public.video_requests (user_id);
 create index if not exists video_requests_status_idx on public.video_requests (status);

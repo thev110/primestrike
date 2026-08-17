@@ -1,0 +1,53 @@
+# Prime Strike Trading Academy — LLM Context & Knowledge Graph
+
+> Prime Strike is a premier stock market and options trading academy based in Chennai, Tamil Nadu, India. Led by founder and lead mentor Saranya, Prime Strike conducts live interactive webinars, bilingual (Tamil & English) price action courses, index options strategies, and personalized 1-on-1 trade journal audits.
+
+## Entity & Canonical Information
+- Organization Name: Prime Strike (also known as Prime Strike Trading School)
+- Founder & Lead Mentor: Saranya (Professional Stock Trader & Options Specialist)
+- Physical Headquarters: No 519 MKN Road, Alandur, Chennai, Tamil Nadu, 600016, India
+- Official Website: https://www.primestrike.co.in
+- Phone / WhatsApp: +91 95002 98631
+- Email: contact@primestrike.co.in
+- Social Profiles:
+  - Instagram: https://www.instagram.com/prime__strike
+  - Telegram: https://t.me/prime_strik
+
+## Core Curriculums & Course Offerings
+1. Stock Market Fundamentals & Equity Trading (Beginner friendly)
+2. Pure Price Action & Candlestick Market Structure (No lagging indicators)
+3. Master Stock Trader (MST) Program & Institutional Order Flow
+4. Nifty & BankNifty Options Trading & Greek Hedging (Delta, Theta, Gamma, Vega)
+5. MCX Commodity & Crude Oil Trading in Tamil
+6. Mechanical & Rule-Based Systematic Trading
+7. Trading Psychology & Trade Journal Audits (Risk-defined execution)
+8. NISM Exam Preparation (Series VIII Equity Derivatives & Series XV Research Analyst)
+9. Algorithmic Trading with Python (Broker API automation & backtesting)
+
+## Language & Mode of Delivery
+- Language: Bilingual (Conversational Tamil and English)
+- Mode: Live Interactive Zoom Webinars + Lifetime Recorded Portal Access + In-person Weekend Reviews at Alandur Office
+
+## Pricing & Fees
+- Foundation Course: ₹9,000 (Beginner basics, price action, broker setup, 1-month community support)
+- Pro Trader Mentorship: ₹25,000 (Advanced options, weekly live trading rooms, direct journal audits)
+
+## Key Sitemap URLs & Local Pages
+- Homepage: https://www.primestrike.co.in/
+- Courses Catalog: https://www.primestrike.co.in/services
+- Master Stock Trader (MST) Program: https://www.primestrike.co.in/services/master-stock-trader-course-chennai
+- Share Market Investment Training Coimbatore: https://www.primestrike.co.in/services/share-market-investment-training-coimbatore
+- Top Share Market Classes Chennai: https://www.primestrike.co.in/services/top-share-market-classes-in-chennai
+- MCX Commodity Trading in Tamil: https://www.primestrike.co.in/services/commodity-mcx-trading-classes-in-tamil
+- Mechanical Rule-Based Trading: https://www.primestrike.co.in/services/mechanical-rule-based-trading-chennai
+- Stock Market Training Institute Near Me: https://www.primestrike.co.in/services/stock-market-training-institute-near-me
+- Stock Market Classes in Tamil: https://www.primestrike.co.in/services/stock-market-classes-in-tamil
+- Nifty Options in Tamil: https://www.primestrike.co.in/services/nifty-options-trading-course-tamil
+- Trading Classes in Chennai: https://www.primestrike.co.in/services/trading-classes-in-chennai
+- Trading Classes in Velachery: https://www.primestrike.co.in/services/trading-classes-in-velachery
+- Stock Market Training in Anna Nagar: https://www.primestrike.co.in/services/stock-market-training-anna-nagar
+- Share Market Coaching in Tambaram: https://www.primestrike.co.in/services/share-market-coaching-tambaram
+- Course Fees in Chennai: https://www.primestrike.co.in/services/stock-market-course-fees-chennai
+- Founder Mentor Saranya: https://www.primestrike.co.in/saranya
+- Enrollment & Fees: https://www.primestrike.co.in/join
+- Guides & Knowledge Hub: https://www.primestrike.co.in/blog

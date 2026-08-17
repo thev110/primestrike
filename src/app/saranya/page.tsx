@@ -9,6 +9,7 @@ import {
   Sparkles,
   BookOpen
 } from "lucide-react";
+import { InstagramFeed } from "@/components/instagram-feed";
 
 export const metadata: Metadata = {
   title: "Saranya | Founder & Mentor of Prime Strike",
@@ -190,6 +191,9 @@ export default function SaranyaFounderPage() {
           </div>
         </div>
       </section>
+
+      {/* Live Instagram Reels & Updates */}
+      <InstagramFeed />
 
       <footer className="py-12 border-t border-white/5 bg-neutral-950">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">

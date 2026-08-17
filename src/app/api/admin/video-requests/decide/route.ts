@@ -46,6 +46,7 @@ export async function POST(request: Request) {
         granted_at: grantedAt.toISOString(),
         expires_at: expiresAt.toISOString(),
         grant_count: (req.grant_count ?? 0) + 1,
+        view_count: 0,
       };
     } else {
       update = { status: "denied", granted_at: null, expires_at: null };

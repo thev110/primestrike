@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
     // Enforce the per-grant view cap before handing out a playback token.
     const used = grant.view_count ?? 0;
-    const cap = grant.max_views ?? 3;
+    const cap = grant.max_views ?? 15;
     if (used >= cap) {
       return NextResponse.json(
         { error: "view_limit", used, cap },

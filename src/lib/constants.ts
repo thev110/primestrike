@@ -80,8 +80,10 @@ export const STUDENT_BATCHES = [
 // ─── Navigation ──────────────────────────────────────────
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Courses", href: "/services" },
+  { label: "Guides", href: "/blog" },
+  { label: "Mentor", href: "/saranya" },
   { label: "Join & Pay Fees", href: "/join" },
-  { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 

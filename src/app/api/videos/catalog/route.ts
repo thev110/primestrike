@@ -40,7 +40,7 @@ export async function GET(request: Request) {
 
     const { data: reqs, error: rErr } = await supabaseAdmin
       .from("video_requests")
-      .select("video_id, status, granted_at, expires_at, request_count, grant_count, view_count")
+      .select("video_id, status, granted_at, expires_at, request_count, grant_count, view_count, max_views")
       .eq("user_id", user.id);
 
     if (rErr) {
@@ -60,10 +60,10 @@ export async function GET(request: Request) {
         else if (r.status === "denied") access = "denied";
         else if (r.status === "granted") {
           expiresAt = r.expires_at;
-          access =
-            r.expires_at && new Date(r.expires_at).getTime() > now
-              ? "granted"
-              : "expired";
+          const cap = r.max_views ?? 15;
+          const isExpired = !r.expires_at || new Date(r.expires_at).getTime() <= now;
+          const isLimitReached = (r.view_count ?? 0) >= cap;
+          access = !isExpired && !isLimitReached ? "granted" : "expired";
         }
       }
 

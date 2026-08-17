@@ -77,7 +77,7 @@ export default function WatchPage({ params }: { params: Promise<{ id: string }> 
             expired: "Your access window has ended. Request access again to watch.",
             not_found: "This video is no longer available.",
             unauthorized: "Please log in to watch.",
-            view_limit: `You have used all ${json.cap ?? 3} views for this video. Request access again to watch more.`,
+            view_limit: `You have used all ${json.cap ?? 15} views for this video. Request access again to watch more.`,
             sign: "Video delivery is not configured correctly. Please contact support — your views have not been used.",
           };
           setErrMsg(map[json.error] || "Unable to start playback.");

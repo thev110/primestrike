@@ -43,6 +43,9 @@ export async function generateMetadata({
   return {
     title: page.title,
     description: page.metaDescription,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
     openGraph: {
       title: page.title,
       description: page.metaDescription,
@@ -82,10 +85,10 @@ function LocalBusinessSchema({ page }: { page: ReturnType<typeof getPseoPage> })
   if (!page) return null;
   const schema = {
     "@context": "https://schema.org",
-    "@type": "EventPlanner",
-    name: SITE_NAME,
+    "@type": "EducationalOrganization",
+    name: `${SITE_NAME} - ${page.h1}`,
     description: page.metaDescription,
-    url: `https://www.cityheights.com/services/${page.slug}`,
+    url: `https://www.primestrike.co.in/services/${page.slug}`,
     telephone: SITE_PHONE,
     address: {
       "@type": "PostalAddress",
@@ -97,7 +100,7 @@ function LocalBusinessSchema({ page }: { page: ReturnType<typeof getPseoPage> })
     },
     areaServed: {
       "@type": "City",
-      name: "Chennai",
+      name: page.location || "Chennai",
     },
     founder: {
       "@type": "Person",
@@ -128,7 +131,7 @@ export default async function PseoPage({
     .map((s) => PSEO_PAGES.find((p) => p.slug === s))
     .filter(Boolean);
 
-  const whatsappUrl = `https://wa.me/${SITE_WHATSAPP.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Hi, I'm interested in ${page.eventType} services in ${page.location}.`)}`;
+  const whatsappUrl = `https://wa.me/${SITE_WHATSAPP.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Hi, I am interested in ${page.h1} at Prime Strike.`)}`;
 
   return (
     <>
@@ -152,7 +155,7 @@ export default async function PseoPage({
               href="/services"
               className="hover:text-white/50 transition-colors"
             >
-              Services
+              Courses
             </Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-gold/50">{page.eventType}</span>
@@ -194,10 +197,10 @@ export default async function PseoPage({
       <section className="py-24 bg-neutral-900">
         <div className="mx-auto max-w-4xl px-6">
           <p className="text-xs uppercase tracking-[0.3em] text-gold/50 mb-4 font-[family-name:var(--font-poppins)]">
-            What We Offer
+            Curriculum & Highlights
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight mb-12">
-            Our {page.eventType} Services
+            What You Will Learn & Practice
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {page.whatWeOffer.map((item) => (
@@ -219,10 +222,10 @@ export default async function PseoPage({
       <section className="py-24 bg-neutral-950">
         <div className="mx-auto max-w-4xl px-6">
           <p className="text-xs uppercase tracking-[0.3em] text-gold/50 mb-4 font-[family-name:var(--font-poppins)]">
-            Why City Heights
+            The Prime Strike Advantage
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight mb-8">
-            Why Choose Us
+            Why Learn with Us
           </h2>
           <p className="text-lg text-white/40 leading-relaxed max-w-3xl">
             {page.whyChooseUs}
@@ -230,14 +233,14 @@ export default async function PseoPage({
         </div>
       </section>
 
-      {/* ── Popular Venues ── */}
+      {/* ── Popular Modes & Locations ── */}
       <section className="py-24 bg-neutral-900">
         <div className="mx-auto max-w-4xl px-6">
           <p className="text-xs uppercase tracking-[0.3em] text-gold/50 mb-4 font-[family-name:var(--font-poppins)]">
-            Recommended Venues
+            Learning Formats
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight mb-12">
-            Popular Venues in {page.location}
+            Available Modes & Batches
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {page.popularVenues.map((venue) => (
@@ -283,7 +286,7 @@ export default async function PseoPage({
               Explore More
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight mb-12">
-              Related Services
+              Related Courses & Topics
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {related.map(
@@ -316,11 +319,11 @@ export default async function PseoPage({
       <section className="py-24 bg-neutral-950">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-white font-[family-name:var(--font-poppins)] tracking-tight mb-6">
-            Ready to Plan Your {page.eventType}?
+            Ready to Start Your Trading Journey?
           </h2>
           <p className="text-lg text-white/40 mb-10 max-w-lg mx-auto leading-relaxed">
-            Get in touch with {FOUNDER_NAME} and the City Heights team. We
-            respond to every enquiry within 24 hours.
+            Connect with {FOUNDER_NAME} and the Prime Strike mentorship team. We
+            help you build execution discipline and risk control.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
@@ -329,7 +332,7 @@ export default async function PseoPage({
               className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 px-10 py-6 group"
             >
               <Link href="/contact">
-                Send an Enquiry
+                Enquire for Next Batch
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
